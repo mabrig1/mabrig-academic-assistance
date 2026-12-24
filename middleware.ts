@@ -1,12 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const ADMIN_USER = "admin";
-const ADMIN_PASSWORD_SHA256 = "84c7d7a60af4b88cc2e6764d3a8ea6379c475fbb14f7056301010dd543a1f5b7";
+const MIN_PASSWORD_LENGTH = 16;
 
 async function sha256(value: string) {
-  const data = new TextEncoder().encode(value);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
+}
+
+// Compares digests in full so the response time does not reveal how much of
+// the password was right.
+async function matches(given: string, expected: string) {
+  const [a, b] = await Promise.all([sha256(given), sha256(expected)]);
+  let difference = 0;
+  for (let i = 0; i < a.length; i += 1) difference |= a[i] ^ b[i];
+  return difference === 0;
 }
 
 function unauthorized() {
@@ -20,22 +27,28 @@ function unauthorized() {
 }
 
 export async function middleware(request: NextRequest) {
+  // Set in the hosting provider, never in the code. This repository is public.
+  const adminPassword = process.env.ADMIN_PASSWORD || "";
+  if (adminPassword.length < MIN_PASSWORD_LENGTH) {
+    console.error(`Admin is locked: ADMIN_PASSWORD must be set to at least ${MIN_PASSWORD_LENGTH} characters.`);
+    return new NextResponse("Admin sign-in is not set up. Set ADMIN_PASSWORD on the server and redeploy.", {
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
   const authorization = request.headers.get("authorization");
   if (!authorization?.startsWith("Basic ")) return unauthorized();
 
   try {
-    const decoded = atob(authorization.slice(6));
+    const bytes = Uint8Array.from(atob(authorization.slice(6)), character => character.charCodeAt(0));
+    const decoded = new TextDecoder().decode(bytes);
     const separator = decoded.indexOf(":");
     if (separator < 0) return unauthorized();
 
-    const username = decoded.slice(0, separator);
-    const password = decoded.slice(separator + 1);
-    if (username !== ADMIN_USER) return unauthorized();
-
-    const passwordHash = await sha256(password);
-    if (passwordHash !== ADMIN_PASSWORD_SHA256) return unauthorized();
-
-    return NextResponse.next();
+    const validUser = decoded.slice(0, separator) === ADMIN_USER;
+    const validPassword = await matches(decoded.slice(separator + 1), adminPassword);
+    return validUser && validPassword ? NextResponse.next() : unauthorized();
   } catch {
     return unauthorized();
   }
