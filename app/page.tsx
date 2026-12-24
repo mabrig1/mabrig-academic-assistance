@@ -1,5 +1,6 @@
 "use client";
 
+import { AFFILIATE_SIGNUP_URL } from "@/lib/affiliate-signup";
 import { useEffect, useState } from "react";
 import AcademicPrintOrderForm from "./components/AcademicPrintOrderForm";
 import SpecialServicePoster from "./components/SpecialServicePoster";
@@ -47,7 +48,7 @@ export default function Home() {
             <a href="/cover-page">Cover Page Creator</a>
             <a href="/academic-printing">Academic Printing</a>
             <a href="/join">Opportunities</a>
-            <a href="/recruitment">Paid Promoter Programme</a>
+            <a href={AFFILIATE_SIGNUP_URL}>Affiliate Programme (DDEI)</a>
             <a href="/partners">Referral Links</a>
             <a href="/track">Track Order</a>
             <a href="#order">Place an Order</a>
@@ -63,13 +64,12 @@ export default function Home() {
 
       <section className="section container" style={{paddingTop: 0}}>
         <div className="card" style={{textAlign: "center"}}>
-          <span className="badge">First Intake: UNN Students</span>
-          <h2>Earn While You Learn</h2>
-          <p className="lead">We are recruiting UNN student marketers and campus promoters with two independent earning streams: approved promotion pay and referral conversion commission. One qualifying campaign can earn both.</p>
+          <span className="badge">Graduates • NYSC Members • Students</span>
+          <h2>Earn Commission With DDEI</h2>
+          <p className="lead" style={{marginInline: "auto"}}>Refer learners to DDEI digital-skills courses and earn 15% commission on confirmed sales. Open to anyone aged 18 or over. This is commission only, not a salaried job.</p>
           <div className="actions" style={{justifyContent: "center"}}>
-            <a className="btn primary" href="/recruitment">See Earnings & Register</a>
-            <a className="btn secondary" href="/promoter/promotions">Promotion Pay Center</a>
-            <a className="btn secondary" href="/partners">Existing Promoter: Referral Links</a>
+            <a className="btn primary" href={AFFILIATE_SIGNUP_URL}>Apply on DDEI</a>
+            <a className="btn secondary" href="/promoter">Existing Promoters: Dashboard</a>
           </div>
         </div>
       </section>

@@ -77,7 +77,7 @@ export default function PromotionPayPage() {
       <div className="actions">
         <a className="btn secondary" href="/promoter">Main Dashboard</a>
         <a className="btn secondary" href="/partners">Referral Links</a>
-        <a className="btn secondary" href="/recruitment">Programme Terms</a>
+        <a className="btn secondary" href="/recruitment#terms">Programme Terms</a>
       </div>
     </header>
 

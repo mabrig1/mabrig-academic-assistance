@@ -1,10 +1,12 @@
 "use client";
 
+import { AFFILIATE_SIGNUP_URL } from "@/lib/affiliate-signup";
+
 export default function JoinMabrigPage() {
   const url = "https://academic.mabrigkorie.org/join";
 
   async function share() {
-    const text = "Mabrig opportunities: earn through approved promotion work and referral conversions, or connect as a recruiter, employer, sponsor or institutional partner.";
+    const text = "Mabrig opportunities: earn commission as a DDEI affiliate, or connect as a recruiter, employer, sponsor or institutional partner.";
     if (navigator.share) {
       await navigator.share({ title: "Mabrig Opportunities", text, url });
       return;
@@ -26,11 +28,11 @@ export default function JoinMabrigPage() {
     <main>
       <section className="hero">
         <div className="container" style={{maxWidth: 980}}>
-          <span className="badge">Students • Promoters • Recruiters • Employers • Sponsors • Partners</span>
+          <span className="badge">Graduates • Students • Recruiters • Employers • Sponsors • Partners</span>
           <h1>Earn, Recruit or Partner With the Mabrig Network</h1>
           <p className="lead">One public gateway to the Mabrig ecosystem: Academic Assistance, Fintigen and DDEI / Destiny Skills Bridge.</p>
           <div className="actions">
-            <a className="btn primary" href="/recruitment">Become a Paid Promoter</a>
+            <a className="btn primary" href={AFFILIATE_SIGNUP_URL}>Become a DDEI Affiliate</a>
             <a className="btn secondary" href="/recruiters-partners">Recruit / Partner With Us</a>
             <button className="btn secondary" type="button" onClick={share}>Share Opportunity</button>
           </div>
@@ -41,14 +43,14 @@ export default function JoinMabrigPage() {
         <div className="container" style={{maxWidth: 1050}}>
           <div className="grid">
             <article className="card">
-              <span className="badge">For UNN Students & Promoters</span>
-              <h2>Two Independent Ways to Earn</h2>
-              <p><strong>1. Promotion Pay:</strong> complete approved promotional work, submit proof, and receive the amount approved for that campaign or activity.</p>
-              <p><strong>2. Referral Conversion Commission:</strong> earn commission when your official referral code produces an eligible verified paid conversion.</p>
-              <p>A qualifying campaign can earn both promotion pay and conversion commission.</p>
+              <span className="badge">For Graduates, NYSC Members & Students</span>
+              <h2>Earn Commission by Referring Learners</h2>
+              <p>Share DDEI digital-skills courses and earn 15% commission on confirmed sales made through your link. Joining is free and open to anyone aged 18 or over.</p>
+              <p>This is commission only, not a salaried job, and earnings are not guaranteed.</p>
+              <p><strong>Already a promoter?</strong> Your code, dashboard and promotion pay stay on this site.</p>
               <div className="actions">
-                <a className="btn primary" href="/recruitment">Apply as a Promoter</a>
-                <a className="btn secondary" href="/promoter/promotions">Promotion Pay Center</a>
+                <a className="btn primary" href={AFFILIATE_SIGNUP_URL}>Apply on DDEI</a>
+                <a className="btn secondary" href="/promoter">Existing Promoters: Dashboard</a>
               </div>
             </article>
 
