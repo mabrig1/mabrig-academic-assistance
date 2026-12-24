@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AFFILIATE_SIGNUP_URL } from "@/lib/affiliate-signup";
 
 export default function PartnersPage() {
   const [code, setCode] = useState("MABRIG001");
@@ -32,11 +33,11 @@ export default function PartnersPage() {
       <a className="btn secondary" href="/">← Academic Assistance</a>
       <a className="btn primary" href="/promoter">My Promoter Dashboard</a>
       <a className="btn secondary" href="/promoter/promotions">Promotion Pay</a>
-      <a className="btn secondary" href="/recruitment">Recruitment</a>
+      <a className="btn secondary" href="/recruitment#terms">Programme Terms</a>
     </div>
 
     <div className="notice" style={{marginTop:18}}>
-      <strong>Not yet an approved promoter?</strong> Our first intake is open to UNN students. <a href="/recruitment"><strong>Register for the multi-product promoter network →</strong></a>
+      <strong>New here?</strong> Affiliate sign-up has moved to DDEI. <a href={AFFILIATE_SIGNUP_URL}><strong>Apply on DDEI →</strong></a> If your code starts with DDEI-, use the link in your DDEI dashboard. It does not earn on the other sites.
     </div>
 
     <div className="card" style={{marginTop:18}}>

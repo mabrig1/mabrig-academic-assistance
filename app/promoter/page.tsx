@@ -88,7 +88,7 @@ export default function PromoterDashboardPage() {
     <header className="container nav">
       <div className="brand">MABRIG ICT</div>
       <div className="actions">
-        <a className="btn secondary" href="/recruitment">Recruitment</a>
+        <a className="btn secondary" href="/recruitment#terms">Programme Terms</a>
         <a className="btn secondary" href="/partners">Referral Links</a>
         <a className="btn secondary" href="/">Academic Assistance</a>
       </div>
